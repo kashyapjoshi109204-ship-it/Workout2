@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Timer</title>
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .timer { margin: 20px 0; text-align: center; }
+    input { width: 80px; }
+    button { margin: 5px; }
+    .time-display { font-size: 2rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Workout Timer</h1>  <div class="timer" id="work-timer">
+    <h2>Work</h2>
+    <input type="number" id="work-min" placeholder="min" /> : <input type="number" id="work-sec" placeholder="sec" />
+    <button onclick="startWork()">Start Work</button>
+    <div class="time-display" id="work-display">00:00</div>
+  </div>  <div class="timer" id="rest-timer">
+    <h2>Rest</h2>
+    <input type="number" id="rest-min" placeholder="min" /> : <input type="number" id="rest-sec" placeholder="sec" />
+    <button onclick="startRest()">Start Rest</button>
+    <div class="time-display" id="rest-display">00:00</div>
+  </div>  <script>
+    let workInterval, restInterval;
+
+    function format(t){ return String(t).padStart(2,'0'); }
+
+    function startWork(){
+      clearInterval(workInterval);
+      let m = parseInt(document.getElementById('work-min').value)||0;
+      let s = parseInt(document.getElementById('work-sec').value)||0;
+      let total = m*60+s;
+      workInterval = setInterval(()=>{
+        if(total<=0){ clearInterval(workInterval); return; }
+        total--;
+        const mm = Math.floor(total/60);
+        const ss = total%60;
+        document.getElementById('work-display').textContent = `${format(mm)}:${format(ss)}`;
+      },1000);
+    }
+
+    function startRest(){
+      clearInterval(restInterval);
+      let m = parseInt(document.getElementById('rest-min').value)||0;
+      let s = parseInt(document.getElementById('rest-sec').value)||0;
+      let total = m*60+s;
+      restInterval = setInterval(()=>{
+        if(total<=0){ clearInterval(restInterval); return; }
+        total--;
+        const mm = Math.floor(total/60);
+        const ss = total%60;
+        document.getElementById('rest-display').textContent = `${format(mm)}:${format(ss)}`;
+      },1000);
+    }
+  </script></body>
+</html>
